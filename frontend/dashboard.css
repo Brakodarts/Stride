@@ -1,0 +1,71 @@
+main {
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    width: fit-content;
+    margin-bottom: auto;
+    margin-top: min(20vh, 50px);
+    background-color: rgb(104, 104, 104);
+    box-shadow: 5px 5px 10px 0px #202020;
+    border-radius: 10px;
+    padding: 50px;
+}
+
+.graph-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    flex-direction: row;
+    padding: 16px;
+    gap: 16px;
+    border-radius: 10px;
+    background-color: #a1a1a1;
+    min-height: 60vh;
+    min-width: 60vw;
+    max-width: 60vw;
+}
+
+.graph-title {
+    background-color: #9b9b9b;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0;
+    padding: 2px;
+    width: fit-content;
+}
+
+.graph-title h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 8px 8px;
+}
+
+.graph-content {
+    border-radius: 0 0 10px 10px;
+    background-color: #202020;
+    margin: 0;
+}
+
+.graph {
+    background-color: #838383;
+    border-radius: 10px;
+    padding: 6px;
+    gap: 0;
+}
+
+#profile-stats {
+    grid-column: 1 / span 1;
+}
+
+#skill-progress {
+    grid-column: 2 / span 3;
+}
+
+#task-list {
+    grid-column: 1 / span 1;
+    grid-row: 2 / span 1;
+}
+
+#monthly-report {
+    grid-column: 2 / span 3;
+    grid-row: 2 / span 1;
+}

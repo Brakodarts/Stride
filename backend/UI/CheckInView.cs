@@ -1,6 +1,6 @@
-using LTO.Models;
 using System;
 using System.Threading;
+using LTO.Models;
 
 namespace LTO.UI
 {
@@ -22,7 +22,7 @@ namespace LTO.UI
             {
                 Console.WriteLine($"\nCompleted: {task.SkillName} ({task.DurationMinutes}m)? (Y/N)");
                 string input = Console.ReadLine()?.ToUpper() ?? "N";
-                
+
                 if (input == "Y")
                 {
                     Program.DataService.LogTaskCompletion(task.Id, true);

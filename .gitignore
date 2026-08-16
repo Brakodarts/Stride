@@ -18,3 +18,7 @@ obj/
 *.user
 *.userosscache
 *.sln.docuser
+
+diagrams
+*.drawio
+*.drawio.bkp

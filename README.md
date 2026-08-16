@@ -1,27 +1,56 @@
-# LearningTimeOptimizer
+# Stride
 
-A C# console application to help manage study time effectively using a dynamic priority algorithm.
+Stride is a smart learning management and time optimization application designed to help self-learners organize study schedules effectively using a dynamic priority algorithm.
 
-I built this project to practice C# fundamentals (OOP, Collections, File I/O) and to solve a personal problem: organizing my self-study schedule for software development.
+---
 
-How it works
+## Overview
 
-This isn't just a todo list. The core logic is based on a dynamic priority system:
+Stride goes beyond static to-do lists by utilizing an adaptive scheduling algorithm that balances available daily time, skill priorities, and task debt.
 
-You input your available time for the day (in minutes).
+- **Dynamic Priority Engine**: Automatically generates daily study plans fitting your available time windows.
+- **Anti-Procrastination & Priority Escalation**: Tasks that are skipped or left incomplete gradually increase in urgency.
+- **Full-Stack Architecture**: Clean separation between core scheduling services, data persistence, and the presentation layer.
 
-You add skills/topics you want to learn, assigning them a priority (1-5) and duration.
+---
 
-The algorithm generates a daily plan, prioritizing high-value tasks that fit your time window.
+## Project Structure
 
-Anti-Procrastination Logic: If you skip a task during the end-of-day review, its priority automatically increases for the next day. If you complete it, the priority resets to its original value.
+```text
+Stride/
+├── backend/                  # .NET core application
+│   ├── Data/                 # SQLite database & data access layer
+│   ├── Models/               # Domain models (Profile, Skill, DailyTimeBuckets, etc.)
+│   ├── Services/             # Scheduling engine, rule sets, data services
+│   ├── UI/                   # Console UI components & views
+│   └── LearningTimeOptimizer.sln
+├── frontend/                 # Web client interface
+│   ├── index.html            # Authentication (Login / Register / Guest access)
+│   ├── index.css             # Auth styling & responsiveness
+│   ├── index.js              # Tab switcher & client interactions
+│   ├── dashboard.html        # Dashboard layout with stats & widgets
+│   ├── dashboard.css         # Dashboard grid & card styles
+│   └── common.css            # Global shared tokens & styling
+├── LTO FlowChart.png         # High-level architecture & workflow diagram
+└── README.md
+```
 
-Features
+---
 
-Dynamic Scheduling: Automatically fits tasks into your daily time limit.
+## Key Features
 
-Priority Escalation: Unfinished tasks become more urgent over time.
+- **Dynamic Scheduling**: Fits high-value learning tasks into customizable daily time limits.
+- **Priority Escalation & Debt System**: Automatically adjusts task priority based on past completions or carry-overs.
+- **Modular Architecture**: Built with separation of concerns to support seamless integration with web APIs and desktop/mobile frontends.
+- **Data Persistence**: Stores user profiles, skill records, and historical task completions in SQLite.
 
-Data Persistence: Skills and their current priorities are saved to user_skills.json automatically.
+---
 
-Weekly Forecast: Calculates a projected schedule for the next 7 days based on current priorities.
+## Roadmap
+
+- [x] Core dynamic scheduling algorithm & debt logic
+- [x] Repository restructuring into `backend/` and `frontend/`
+- [x] Frontend prototype (Authentication & Dashboard UI wireframes)
+- [ ] ASP.NET Core Web API integration
+- [ ] Dynamic dashboard charts for skill analytics and progress tracking
+- [ ] End-of-day check-in & review web interface
