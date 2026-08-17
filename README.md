@@ -38,3 +38,30 @@ Stride/
 │   └── index.js              # Client-side interactions & state
 ├── LTO FlowChart.png         # High-level architecture diagram
 └── README.md
+```
+
+## 🚀 Quick Start (Local Setup)
+Backend
+Ensure .NET 8 SDK is installed.
+
+Navigate to the backend directory and run:
+
+Bash
+cd backend
+dotnet build
+dotnet run
+Frontend
+Open frontend/index.html in your favorite browser or serve it with Live Server.
+
+## 🗺️ Roadmap
+[x] Core dynamic scheduling algorithm & debt logic (SchedulingEngine)
+
+[x] Decoupled backend architecture & SQLite persistence
+
+[x] Frontend authentication & dashboard wireframes
+
+[ ] ASP.NET Core Web API controller endpoints
+
+[ ] Interactive skill analytics charts (Chart.js / Vanilla SVG)
+
+[ ] Daily check-in & review web modal
