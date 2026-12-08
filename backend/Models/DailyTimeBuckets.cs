@@ -1,11 +1,8 @@
-namespace LTO.Models
-{
+namespace Stride.Models;
 
 public class DailyTimeBuckets
-    {
-        public int Core;
-        public int Builder;
-        public int Maintainer;
-        public int Dabbler;
-    }
+{
+    public int Core;
+    public int Builder;
+    public int Maintainer;
 }

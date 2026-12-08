@@ -1,20 +1,27 @@
-using SQLite;
-using System.Diagnostics;
+using System.ComponentModel.DataAnnotations;
 
+namespace Stride.Models;
 
-namespace LTO.Models
+public class Skill
 {
-    [Table("Skills")]
-    public class Skill
-    {
-        [PrimaryKey, AutoIncrement]
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public PriorityLevel Priority { get; set; }
-        public int UrgencyLevel { get; set; }
-        public DateTime LastPracticed { get; set; }
-        public int MinutesInvested { get; set; }
-        // Tracks accumulated missed time to be rescheduled
-        public int MinutesDebt { get; set; } 
-    }
+    [Key]
+    public int Id { get; set; }
+
+    [Required]
+    [MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
+
+    public PriorityLevel Priority { get; set; }
+    public int UrgencyLevel { get; set; }
+    public DateTime? LastPracticed { get; set; }
+    public int MinutesInvested { get; set; }
+    public int MinutesDebt { get; set; }
+
+    // Ownership
+    [Required]
+    public string UserId { get; set; } = string.Empty;
+    public ApplicationUser User { get; set; } = null!;
+
+    // Scheduled practice sessions for this skill
+    public List<ScheduledSession> ScheduledSessions { get; set; } = new();
 }

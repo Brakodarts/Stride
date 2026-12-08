@@ -1,0 +1,57 @@
+@backend_HostAddress = http://localhost:5125
+
+### 1. Start a Guest Session (creates guest user + 4 varied skills + 7-day plan)
+# @name guestLogin
+POST {{backend_HostAddress}}/api/auth/guest
+Content-Type: application/json
+
+###
+
+@token = {{guestLogin.response.body.token}}
+
+### 2. Get Profile
+GET {{backend_HostAddress}}/api/profile
+Authorization: Bearer {{token}}
+
+###
+
+### 3. Get Seeded Skills
+GET {{backend_HostAddress}}/api/skills
+Authorization: Bearer {{token}}
+
+###
+
+### 4. Get 7-Day Schedule
+GET {{backend_HostAddress}}/api/schedule?days=7
+Authorization: Bearer {{token}}
+
+###
+
+### 5. Regenerate Schedule with a One-Off Day Override (e.g., busy on a specific date)
+POST {{backend_HostAddress}}/api/schedule/generate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "dayOverrides": {
+    "2026-12-08": 0
+  }
+}
+
+###
+
+### 6. Complete a Session (replace 1 with an actual session id from GET /api/schedule)
+POST {{backend_HostAddress}}/api/schedule/sessions/1/complete
+Authorization: Bearer {{token}}
+
+###
+
+### 7. Postpone a Session (replace 2 with an actual session id from GET /api/schedule)
+POST {{backend_HostAddress}}/api/schedule/sessions/2/postpone
+Authorization: Bearer {{token}}
+
+###
+
+### 8. Get Day-of-Week Postponement Analytics
+GET {{backend_HostAddress}}/api/schedule/analytics/postponements
+Authorization: Bearer {{token}}

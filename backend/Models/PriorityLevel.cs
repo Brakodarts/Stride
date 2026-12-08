@@ -1,11 +1,9 @@
 
-namespace LTO.Models
+namespace Stride.Models;
+
+public enum PriorityLevel
 {
-    public enum PriorityLevel
-    {
-        Core = 1,
-        Builder = 2,
-        Maintainer = 3,
-        
-    }
+    Core = 1,
+    Builder = 2,
+    Maintainer = 3,
 }
